@@ -1,0 +1,61 @@
+{
+  "name": "emdash-reelboost",
+  "version": "0.1.5",
+  "description": "A video bubble for EmDash sites: a small round video in a corner of the page that opens into a player with a button. Editors manage the videos from the admin.",
+  "license": "MIT",
+  "author": "Sergey Nesmachny (https://nesmachny.com)",
+  "homepage": "https://github.com/nesmachny/emdash-reelboost#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nesmachny/emdash-reelboost.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nesmachny/emdash-reelboost/issues"
+  },
+  "keywords": [
+    "emdash",
+    "emdash-plugin",
+    "astro",
+    "cloudflare",
+    "cloudflare-stream",
+    "video",
+    "video-bubble",
+    "widget"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./admin": "./src/admin.tsx",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "docs/INSTALL.md"
+  ],
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "harness": "node test/harness/serve.mjs",
+    "admin-harness": "vite --config test/admin-harness/vite.config.ts",
+    "widget": "node scripts/widget-module.mjs"
+  },
+  "peerDependencies": {
+    "@emdash-cms/admin": ">=1.6.0",
+    "emdash": ">=1.6.0",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@emdash-cms/admin": "1.6.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19.3.0",
+    "emdash": "1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "8.4.2"
+  },
+  "packageManager": "pnpm@11.9.0"
+}

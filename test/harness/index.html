@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReelBoost widget harness</title>
+<style>
+	body { margin: 0; font: 17px/1.6 Georgia, serif; background: #f5efe4; color: #33291f; }
+	main { max-width: 720px; margin: 0 auto; padding: 48px 24px 900px; }
+	h1 { font-size: 40px; line-height: 1.1; }
+	nav a { margin-right: 12px; }
+</style>
+<script>
+	// What the checks read: the events the widget sends, its shadow root, and whether a hostile text ran.
+	window.__events = [];
+	window.addEventListener("reelboost", (event) => window.__events.push(event.detail));
+	window.alert = () => { window.__alerted = true; };
+	const attach = Element.prototype.attachShadow;
+	Element.prototype.attachShadow = function (init) { const root = attach.call(this, init); window.__root = root; return root; };
+
+	const labels = { open: "Play video", close: "Close", hide: "Hide video", mute: "Mute", unmute: "Unmute", replay: "Watch again" };
+	const settings = { side: "right", gapX: 20, gapY: 20, accent: "#c4552e", radius: 28 };
+	const own = { id: "own", name: "Welcome", source: "stream", youtubeId: "", hls: "", mp4: "/full.mp4", orientation: "vertical", poster: "/poster.jpg", posterSmall: "/poster-small.jpg", mini: "/mini.mp4", caption: "How a session goes", headline: "One hour, a wardrobe you will wear", cta: { text: "Book a session", url: "/book" } };
+	const tube = { ...own, id: "tube", source: "youtube", youtubeId: "jNQXAC9IVRw", mp4: "", mini: "", orientation: "horizontal", poster: "/poster-wide.jpg", posterSmall: "/poster-wide.jpg" };
+	const cases = {
+		"stream-vertical": { reel: own, settings },
+		"horizontal": { reel: { ...own, id: "wide", orientation: "horizontal", mp4: "/wide.mp4", poster: "/poster-wide.jpg" }, settings },
+		"youtube": { reel: tube, settings },
+		"youtube-vertical": { reel: { ...tube, id: "tube-v", orientation: "vertical", poster: "/poster.jpg", posterSmall: "/poster-small.jpg" }, settings },
+		"left": { reel: own, settings: { ...settings, side: "left", gapX: 20, gapY: 60, accent: "#2d2d2d", radius: 12 } },
+		"no-texts": { reel: { ...own, id: "bare", caption: "", headline: "", cta: null }, settings },
+		"hostile": { reel: { ...own, id: "hostile", caption: "<\/script><img src=x onerror=alert(1)>", headline: "<b onclick=alert(1)>bold</b>", cta: { text: "<i>go</i>", url: "javascript:alert(1)" } }, settings },
+		"light-accent": { reel: own, settings: { ...settings, accent: "#ffe45c" } },
+		"none": null,
+	};
+	const name = new URLSearchParams(location.search).get("case") ?? "stream-vertical";
+	if (cases[name]) window.__reelboost = { v: "harness", path: location.pathname, labels, ...cases[name] };
+	window.__case = name;
+</script>
+<script defer src="/widget.js"></script>
+</head>
+<body>
+<main>
+	<h1>A page of the site</h1>
+	<nav id="cases"></nav>
+	<p>This page stands in for a site page. The widget is loaded exactly as the plugin loads it: a small inline script with the configuration, then the widget's script, deferred.</p>
+	<p>Scroll down: the bubble stays in its corner.</p>
+</main>
+<script>
+	for (const name of Object.keys(cases)) {
+		const link = document.createElement("a");
+		link.href = "?case=" + name;
+		link.textContent = name;
+		document.getElementById("cases").appendChild(link);
+	}
+</script>
+</body>
+</html>
