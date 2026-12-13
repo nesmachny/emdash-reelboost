@@ -15,8 +15,9 @@ It's a messenger video note, on your own website.
 - **Fast.** Until the visitor taps, the page fetches nothing from YouTube or Stream. The 7 KB widget loads
   after the page's `load` event, draws in a closed shadow root and never shifts the layout.
 - **Phone-first player.** Almost full screen, no scrolling underneath, Escape and focus handled.
-- **Analytics events.** View, open, button click, close, half and full watch — as a DOM event and to
-  Umami-compatible trackers (Umami, [EuroMetrics](https://eurometrics.eu)).
+- **Analytics events.** View, open, button click, close, half and full watch go straight to
+  [EuroMetrics](https://eurometrics.eu), privacy-first EU analytics by the same author, with no extra setup.
+  They are also a DOM event for your own code, and any Umami-compatible tracker receives them too.
 - **Styling in the admin.** Corner, gaps, accent colour, radius, with a live preview.
 
 ## Requirements

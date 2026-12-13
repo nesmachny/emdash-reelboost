@@ -114,5 +114,8 @@ With remote bindings and a Wrangler login that sees several accounts, start it w
 ## Analytics
 
 The widget fires `reelboost-view`, `reelboost-open`, `reelboost-cta`, `reelboost-close`, `reelboost-half` and
-`reelboost-complete` as a `reelboost` CustomEvent on `window`, and through `window.umami.track` when an
-Umami-compatible tracker (Umami, EuroMetrics) is on the page.
+`reelboost-complete` as a `reelboost` CustomEvent on `window`.
+
+With [EuroMetrics](https://eurometrics.eu) on the page (privacy-first EU analytics by the same author) the events
+arrive there on their own, with no setup and no cookies. The widget sends them through
+`window.umami.track`, so any other Umami-compatible tracker receives them too.
